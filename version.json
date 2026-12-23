@@ -1,7 +1,7 @@
 {
   "minAppVersionCode": 5,
   "assetVersion": 1,
-  "indexUrl": "https://YOUR_GITHUB_USERNAME.github.io/paper-grid-3d-updates/index.html",
-  "authJsUrl": "https://YOUR_GITHUB_USERNAME.github.io/paper-grid-3d-updates/google_auth.js",
+  "indexUrl": "https://github.io",
+  "authJsUrl": "https://github.io",
   "playStoreUrl": "https://google.com"
 }
