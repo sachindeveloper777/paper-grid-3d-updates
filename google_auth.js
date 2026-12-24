@@ -161,12 +161,47 @@
         font-size: 11px;
         font-weight: 700;
       }
+      @media (max-width: 900px), (pointer: coarse) {
+        .hud .kill-feed {
+          pointer-events: none !important;
+          gap: 3px !important;
+          max-width: min(165px, 38vw) !important;
+        }
+        .hud .kill-feed .kill-msg {
+          opacity: 0.4 !important;
+          padding: 4px 7px !important;
+          font-size: 10px !important;
+          line-height: 1.25 !important;
+        }
+        .hud .kill-feed .kill-msg:nth-child(n+3) {
+          display: none !important;
+        }
+      }
     `;
     document.head.appendChild(style);
   }
 
+  function setupMobileFeedLimiter() {
+    const feed = document.getElementById("kill-feed");
+    if (!feed) return;
+    const isMobile = () =>
+      window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+
+    const trimFeed = () => {
+      if (!isMobile()) return;
+      while (feed.children.length > 2) {
+        feed.removeChild(feed.lastElementChild);
+      }
+    };
+
+    const observer = new MutationObserver(trimFeed);
+    observer.observe(feed, { childList: true });
+    trimFeed();
+  }
+
   function setupPages() {
     injectStyles();
+    setupMobileFeedLimiter();
 
     const app = document.getElementById("app");
     const homeScreen = document.getElementById("home-screen");
@@ -263,34 +298,30 @@
     app.appendChild(aiScreen);
 
     if (petChat) {
-      aiScreen.querySelector("#ai-chat-slot").appendChild(petChat);
-    }
-
-    aiScreen.querySelectorAll(".pg-chip").forEach(function (chip) {
-      chip.onclick = function () {
-        const input = document.getElementById("pet-chat-input");
-        const form = document.getElementById("pet-chat-form");
-        if (input && form) {
-          input.value = chip.dataset.prompt || "";
-          form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
-        }
-      };
-    });
-
-    const navBar = document.createElement("div");
-    navBar.className = "pg-nav-bar";
-    navBar.innerHTML =
-      '<button type="button" class="pg-nav-btn active" data-page="home">🏠 HOME</button>' +
-      '<button type="button" class="pg-nav-btn" data-page="store">🛒 STORE</button>' +
-      '<button type="button" class="pg-nav-btn" data-page="ai">🤖 NOVA AI</button>';
-    if (topline && topline.nextSibling) {
-      homeInner.insertBefore(navBar, topline.nextSibling);
-    } else {
-      homeInner.prepend(navBar);
-    }
-
-    function syncCreditsBadge() {
-
+aiScreen.querySelector("#ai-chat-slot").appendChild(petChat);
+}
+aiScreen.querySelectorAll(".pg-chip").forEach(function (chip) {
+chip.onclick = function () {
+const input = document.getElementById("pet-chat-input");
+const form = document.getElementById("pet-chat-form");
+if (input && form) {
+input.value = chip.dataset.prompt || "";
+form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+}
+};
+});
+const navBar = document.createElement("div");
+navBar.className = "pg-nav-bar";
+navBar.innerHTML =
+'🏠 HOME' +
+'🛒 STORE' +
+'🤖 NOVA AI';
+if (topline && topline.nextSibling) {
+homeInner.insertBefore(navBar, topline.nextSibling);
+} else {
+homeInner.prepend(navBar);
+}
+function syncCreditsBadge() {
 const homeCredits = document.getElementById("credits-stat");
 const storeCredits = document.getElementById("store-credits-count");
 if (homeCredits && storeCredits) {
