@@ -26,15 +26,15 @@
       }
       .pg-nav-btn {
         flex: 1;
-        min-width: 95px;
-        padding: 11px 12px;
+        min-width: 90px;
+        padding: 11px 10px;
         border: 1px solid #354766;
         border-radius: 11px;
         background: #131d32;
         color: #d9e6ff;
         font-weight: 850;
         font-size: 12px;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         transition: all 0.15s ease;
       }
       .pg-nav-btn.active {
@@ -50,8 +50,8 @@
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
         touch-action: pan-y;
-        padding: clamp(16px, 4vw, 40px);
-        padding-bottom: 48px;
+        padding: clamp(14px, 4vw, 40px);
+        padding-bottom: 56px;
         background: radial-gradient(ellipse at 50% 0%, #182443 0, #080b16 65%);
         z-index: 15;
       }
@@ -91,8 +91,8 @@
       }
       #store-grid-slot #skin-list {
         display: grid !important;
-        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
         overflow: visible;
         padding: 4px 0 24px;
       }
@@ -100,19 +100,19 @@
         min-width: 0;
         max-width: none;
         width: 100%;
-        padding: 18px 14px;
+        padding: 16px 12px;
         border-radius: 18px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        min-height: 185px;
+        min-height: 175px;
       }
       #store-grid-slot .skin-swatch {
-        width: 54px;
-        height: 54px;
-        border-radius: 15px;
-        margin-bottom: 12px;
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        margin-bottom: 10px;
       }
       #store-grid-slot .skin b {
         font-size: 14px;
@@ -128,14 +128,14 @@
       }
       #store-grid-slot .skin-slogan {
         font-size: 11px;
-        margin-top: 10px;
-        min-height: 32px;
+        margin-top: 8px;
+        min-height: 30px;
       }
       .pg-ai-card {
         background: linear-gradient(145deg, #131d32f2, #0d1425f5);
         border: 1px solid #263653;
         border-radius: 22px;
-        padding: 20px;
+        padding: 18px;
       }
       .pg-ai-card .pet-chat {
         margin-top: 0;
@@ -143,8 +143,8 @@
         border-top: 0;
       }
       .pg-ai-card .pet-chat-log {
-        max-height: 320px;
-        min-height: 180px;
+        max-height: 300px;
+        min-height: 170px;
       }
       .pg-quick-prompts {
         display: flex;
@@ -161,6 +161,8 @@
         font-size: 11px;
         font-weight: 700;
       }
+
+      /* Mobile Arena HUD: max 2 notifications at 40% opacity */
       @media (max-width: 900px), (pointer: coarse) {
         .hud .kill-feed {
           pointer-events: none !important;
@@ -175,6 +177,109 @@
         }
         .hud .kill-feed .kill-msg:nth-child(n+3) {
           display: none !important;
+        }
+      }
+
+      /* Portrait Mobile Home Page Fit Fix */
+      @media (max-width: 640px) {
+        #home-screen.home {
+          padding: max(12px, env(safe-area-inset-top)) 12px max(96px, env(safe-area-inset-bottom)) !important;
+          overflow-x: hidden !important;
+        }
+        #home-screen .home-inner,
+        #home-screen .layout,
+        #home-screen .layout > div,
+        #home-screen .panel {
+          width: 100% !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
+          box-sizing: border-box !important;
+        }
+        #home-screen .topline {
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 10px !important;
+          margin-bottom: 14px !important;
+        }
+        #home-screen .topline > div:last-child {
+          width: 100% !important;
+          justify-content: space-between !important;
+          flex-wrap: wrap !important;
+        }
+        #home-screen .brand {
+          font-size: 28px !important;
+        }
+        .pg-nav-bar {
+          padding: 6px !important;
+          gap: 6px !important;
+          margin-bottom: 12px !important;
+        }
+        .pg-nav-btn {
+          min-width: 0 !important;
+          padding: 10px 6px !important;
+          font-size: 11px !important;
+        }
+        #home-screen .hero {
+          min-height: auto !important;
+          padding: 18px 16px !important;
+          border-radius: 20px !important;
+          margin-bottom: 14px !important;
+        }
+        #home-screen .hero:before,
+        #home-screen .hero:after {
+          width: 150px !important;
+          height: 150px !important;
+          right: -30px !important;
+          top: -55px !important;
+        }
+        #home-screen .hero h1 {
+          font-size: 32px !important;
+          line-height: 0.96 !important;
+        }
+        #home-screen .hero p {
+          font-size: 13px !important;
+          margin-top: 10px !important;
+        }
+        #home-screen .hero .hero-mark {
+          font-size: 54px !important;
+          right: 12px !important;
+          bottom: 8px !important;
+        }
+        #home-screen .play-row {
+          grid-template-columns: 1fr !important;
+          gap: 8px !important;
+          margin-top: 12px !important;
+        }
+        #home-screen .main-btn,
+        #home-screen .secondary-btn {
+          width: 100% !important;
+          padding: 14px 14px !important;
+          font-size: 15px !important;
+        }
+        #home-screen .panel {
+          padding: 14px !important;
+          border-radius: 16px !important;
+        }
+        #home-screen .stats {
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 8px !important;
+        }
+        #home-screen .choices {
+          flex-direction: column !important;
+          gap: 8px !important;
+        }
+        #home-screen .choice {
+          width: 100% !important;
+          min-width: 0 !important;
+        }
+        #home-screen .online-actions {
+          grid-template-columns: 1fr !important;
+        }
+        #lobby-pet {
+          width: 84px !important;
+          height: 92px !important;
+          right: 10px !important;
+          bottom: max(10px, env(safe-area-inset-bottom)) !important;
         }
       }
     `;
@@ -220,84 +325,77 @@
       const linksRow = document.createElement("div");
       linksRow.id = "policy-links-container";
       linksRow.style.cssText =
-        "margin-top:12px;padding-top:10px;border-top:1px solid #263653;font-size:12px;color:#94a3b8;display:flex;justify-content:center;gap:16px;align-items:center;";
-
-      const privacyLink = document.createElement("a");
-      privacyLink.href = PRIVACY_URL;
-      privacyLink.textContent = "Privacy Policy";
-      privacyLink.style.cssText = "color:#22f0e3;text-decoration:underline;font-weight:700;cursor:pointer;";
-      privacyLink.onclick = function (e) {
-        e.preventDefault();
-        openPolicy(PRIVACY_URL);
-      };
-
-      const termsLink = document.createElement("a");
-      termsLink.href = PRIVACY_URL;
-      termsLink.textContent = "Terms & Data Info";
-      termsLink.style.cssText = "color:#22f0e3;text-decoration:underline;font-weight:700;cursor:pointer;";
-      termsLink.onclick = function (e) {
-        e.preventDefault();
-        openPolicy(PRIVACY_URL);
-      };
-
-      linksRow.appendChild(privacyLink);
-      linksRow.appendChild(termsLink);
-      profileTools.parentNode.appendChild(linksRow);
-    }
-
-    const storeScreen = document.createElement("section");
-    storeScreen.id = "store-screen";
-    storeScreen.className = "screen hidden";
-    storeScreen.innerHTML =
-      '<div class="pg-page-inner">' +
-        '<div class="pg-page-header">' +
-          '<div>' +
-            '<h1>Skin <span>Store</span></h1>' +
-            '<div style="font-size:12px;color:#a4b2c9;margin-top:4px;">Scroll to browse, unlock, and equip arena runners</div>' +
-          '</div>' +
-          '<div style="display:flex;gap:10px;align-items:center;">' +
-            '<div class="pg-credits-pill">CREDITS: <span id="store-credits-count">0</span></div>' +
-            '<button id="store-back-btn" class="secondary-btn" type="button">← HOME</button>' +
-          '</div>' +
-        '</div>' +
-        '<div id="store-toast-slot"></div>' +
-        '<div id="store-grid-slot"></div>' +
-      '</div>';
-    app.appendChild(storeScreen);
-
-    if (skinSloganToast) {
-      storeScreen.querySelector("#store-toast-slot").appendChild(skinSloganToast);
-    }
-    if (skinList) {
-      skinList.classList.remove("hidden", "skin-row");
-      storeScreen.querySelector("#store-grid-slot").appendChild(skinList);
-    }
-
-    const aiScreen = document.createElement("section");
-    aiScreen.id = "ai-screen";
-    aiScreen.className = "screen hidden";
-    aiScreen.innerHTML =
-      '<div class="pg-page-inner">' +
-        '<div class="pg-page-header">' +
-          '<div>' +
-            '<h1>Nova <span>AI Companion</span></h1>' +
-            '<div style="font-size:12px;color:#a4b2c9;margin-top:4px;">Voice & text assistant · Say "start match" or "change skin"</div>' +
-          '</div>' +
-          '<button id="ai-back-btn" class="secondary-btn" type="button">← HOME</button>' +
-        '</div>' +
-        '<div class="pg-ai-card">' +
-          '<div id="ai-chat-slot"></div>' +
-          '<div class="pg-quick-prompts">' +
-            '<button type="button" class="pg-chip" data-prompt="What is my rank?">📊 My Rank</button>' +
-            '<button type="button" class="pg-chip" data-prompt="Give me a pro tip">💡 Pro Tip</button>' +
-            '<button type="button" class="pg-chip" data-prompt="Change character">🎨 Switch Skin</button>' +
-            '<button type="button" class="pg-chip" data-prompt="Start match">🚀 Start Match</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    app.appendChild(aiScreen);
-
-    if (petChat) {
+"margin-top:12px;padding-top:10px;border-top:1px solid #263653;font-size:12px;color:#94a3b8;display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap;";
+const privacyLink = document.createElement("a");
+privacyLink.href = PRIVACY_URL;
+privacyLink.textContent = "Privacy Policy";
+privacyLink.style.cssText = "color:#22f0e3;text-decoration:underline;font-weight:700;cursor:pointer;";
+privacyLink.onclick = function (e) {
+e.preventDefault();
+openPolicy(PRIVACY_URL);
+};
+const termsLink = document.createElement("a");
+termsLink.href = PRIVACY_URL;
+termsLink.textContent = "Terms & Data Info";
+termsLink.style.cssText = "color:#22f0e3;text-decoration:underline;font-weight:700;cursor:pointer;";
+termsLink.onclick = function (e) {
+e.preventDefault();
+openPolicy(PRIVACY_URL);
+};
+linksRow.appendChild(privacyLink);
+linksRow.appendChild(termsLink);
+profileTools.parentNode.appendChild(linksRow);
+}
+const storeScreen = document.createElement("section");
+storeScreen.id = "store-screen";
+storeScreen.className = "screen hidden";
+storeScreen.innerHTML =
+'' +
+'' +
+'' +
+'Skin Store' +
+'Scroll to browse, unlock, and equip arena runners' +
+'' +
+'' +
+'CREDITS: 0' +
+'← HOME' +
+'' +
+'' +
+'' +
+'' +
+'';
+app.appendChild(storeScreen);
+if (skinSloganToast) {
+storeScreen.querySelector("#store-toast-slot").appendChild(skinSloganToast);
+}
+if (skinList) {
+skinList.classList.remove("hidden", "skin-row");
+storeScreen.querySelector("#store-grid-slot").appendChild(skinList);
+}
+const aiScreen = document.createElement("section");
+aiScreen.id = "ai-screen";
+aiScreen.className = "screen hidden";
+aiScreen.innerHTML =
+'' +
+'' +
+'' +
+'Nova AI Companion' +
+'Voice & text assistant · Say "start match" or "change skin"' +
+'' +
+'← HOME' +
+'' +
+'' +
+'' +
+'' +
+'📊 My Rank' +
+'💡 Pro Tip' +
+'🎨 Switch Skin' +
+'🚀 Start Match' +
+'' +
+'' +
+'';
+app.appendChild(aiScreen);
+if (petChat) {
 aiScreen.querySelector("#ai-chat-slot").appendChild(petChat);
 }
 aiScreen.querySelectorAll(".pg-chip").forEach(function (chip) {
